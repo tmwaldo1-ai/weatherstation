@@ -59,3 +59,7 @@ if __name__ == "__main__":
     reader_thread.start()
 
     app.run(host="127.0.0.1", port=5000, debug=False, use_reloader=False)
+
+def log2json():
+    #every 15 min, log json with timestamp
+    return
