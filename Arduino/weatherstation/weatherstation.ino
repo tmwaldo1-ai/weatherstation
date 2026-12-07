@@ -52,9 +52,6 @@ void loop() {
   Serial.print(",\"windRaw\":");
   Serial.print(raw);
 
-  Serial.print(",\"windVoltage\":");
-  Serial.print(voltage, 2);
-
   Serial.println("}");
 
   delay(2000);
