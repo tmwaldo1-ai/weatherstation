@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 SITE_FOLDER = Path(__file__).parent
-SERIAL_PORT = "/dev/cu.usbmodem101"  # Change this
+SERIAL_PORT = "/dev/cu.usbmodem101"
 BAUD_RATE = 9600
 
 app = Flask(__name__, static_folder=str(SITE_FOLDER), static_url_path="")
