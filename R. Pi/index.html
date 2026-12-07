@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Station</title>
+    <link rel="stylesheet" href="weatherstyle.css">
+</head>
+
+<body>
+    <header>
+        <!--nav will have history table page, also maybe darkmode toggle?-->
+        <img class="logo" src="images/weatherstationlogo.png">
+    </header>
+    <main>
+        <section class="livestats">
+            <!--All of the sections with "XX" will be modified live by js-->
+            <div class="locinfo">
+                <p>📍 Rexburg, ID</p>
+                <p class="disclaimer">Note: all values listed were collected by the weather station. None of these are
+                    predictions.</p>
+            </div>
+            <div class="tempcont">
+                <h3>Tempurature</h3>
+                <h1 id="tempurature">XX°F</h1>
+            </div>
+            <div class="windcont">
+                <h3>Wind Speed</h3>
+                <h2 id="windspeed">XX mph</h2>
+            </div>
+            <div class="humidcont">
+                <h3>Humidity</h3>
+                <h2 id="humidity">XX HRF</h2>
+            </div>
+        </section>
+        <hr>
+        <section class="history">
+
+        </section>
+    </main>
+</body>
+
+</html>

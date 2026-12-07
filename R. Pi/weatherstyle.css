@@ -1,0 +1,53 @@
+body {
+    text-align: center;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header {
+    text-align: left;
+}
+
+.logo {
+    max-height: 75px;
+}
+
+.livestats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 80px 1fr 1fr;
+}
+
+.locinfo {
+    grid-row: 1 / 1;
+    grid-column: 1 / 3;
+    text-align: left;
+    padding-left: 12px;
+}
+
+.tempcont {
+    grid-row: 2 / 4;
+    grid-column: 1;
+    border-right: 1px solid black;
+}
+
+.windcont {
+    border-bottom: 1px solid black;
+    margin: 6px;
+}
+
+.humidcont {
+    margin: 6px;
+}
+
+h1 {
+    font-size: 110px;
+}
+
+h2 {
+    font-size: 50px;
+}
+
+
+
+
+
