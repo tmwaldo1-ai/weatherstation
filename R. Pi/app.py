@@ -20,7 +20,10 @@ latest_reading = {
     "windSpeed": None
 }
 
-arduino = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=2)
+try:
+    arduino = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=2)
+except serial.SerialException:
+    print("ERROR: No ardiuno found!")
 
 # Opening the serial connection can reset the Arduino
 time.sleep(2)
