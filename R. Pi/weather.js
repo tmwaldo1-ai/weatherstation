@@ -22,7 +22,7 @@ const latestLogFile = `logs/weather-${new Date().getUTCFullYear()}-${new Date().
 //             `${weather.windSpeed.toFixed(1)} mph`;
 
 //         document.querySelector("#humidity").textContent =
-//             `${weather.humidity.toFixed(1)}%`;
+//             `${weather.humidity.toFixed(1)}% RH`;
 //     } catch (error) {
 //         console.error("Could not update weather readings:", error);
 //     }
