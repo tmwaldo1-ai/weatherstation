@@ -11,6 +11,7 @@ SERIAL_PORT = "/dev/cu.usbmodem1101"
 BAUD_RATE = 9600
 LOG_FOLDER = SITE_FOLDER / "logs"
 LOG_FOLDER.mkdir(exist_ok=True)
+LOG_INTERVAL_SECONDS = 5 * 60
 
 app = Flask(__name__, static_folder=str(SITE_FOLDER), static_url_path="")
 
@@ -48,11 +49,17 @@ def read_arduino():
 
 
 def log_readings():
-    while True:
-        reading = dict(latest_reading)
+    print("Logger thread started")
 
-        # Do not log until the Arduino has produced a reading
-        if reading["temperature"] is not None:
+    while True:
+        try:
+            reading = dict(latest_reading)
+
+            # Wait briefly until a valid Arduino reading exists.
+            if reading.get("temperature") is None:
+                time.sleep(1)
+                continue
+
             now = datetime.now()
             log_file = LOG_FOLDER / f"weather-{now:%Y-%m}.jsonl"
 
@@ -64,9 +71,14 @@ def log_readings():
             with log_file.open("a", encoding="utf-8") as file:
                 file.write(json.dumps(record) + "\n")
 
-            print("Logged:", record)
+            print(f"Logged to {log_file}: {record}")
 
-        time.sleep(5 * 60)
+            time.sleep(LOG_INTERVAL_SECONDS)
+
+        except Exception as error:
+            # Keep the thread alive and show what failed.
+            print(f"LOGGER ERROR: {error}")
+            time.sleep(5)
 
 
 @app.route("/")
