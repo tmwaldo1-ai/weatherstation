@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 SITE_FOLDER = Path(__file__).parent
-SERIAL_PORT = "/dev/cu.usbmodem101"
+SERIAL_PORT = "/dev/cu.usbmodem1101"
 BAUD_RATE = 9600
 LOG_FOLDER = SITE_FOLDER / "logs"
 LOG_FOLDER.mkdir(exist_ok=True)
@@ -22,8 +22,8 @@ latest_reading = {
 
 try:
     arduino = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=2)
-except serial.SerialException:
-    print("ERROR: No ardiuno found!")
+except serial.SerialException as error:
+    raise SystemExit(f"ERROR: Arduino not found: {error}")
 
 # Opening the serial connection can reset the Arduino
 time.sleep(2)
@@ -66,7 +66,7 @@ def log_readings():
 
             print("Logged:", record)
 
-        time.sleep(15 * 60)
+        time.sleep(5 * 60)
 
 
 @app.route("/")
@@ -86,24 +86,16 @@ if __name__ == "__main__":
     )
     reader_thread.start()
 
-    app.run(host="127.0.0.1", port=5000, debug=False, use_reloader=False)
-    if __name__ == "__main__":
-        reader_thread = threading.Thread(
-        target=read_arduino,
-        daemon=True
-    )
-    reader_thread.start()
-
     logger_thread = threading.Thread(
         target=log_readings,
         daemon=True
     )
     logger_thread.start()
 
+    # app.run() must come last because it blocks here.
     app.run(
         host="127.0.0.1",
         port=5000,
         debug=False,
         use_reloader=False
     )
-
