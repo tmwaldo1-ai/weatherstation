@@ -42,7 +42,7 @@ async function drawcharts() {
     const times = jsonAsText.map(item => new Date(item.timestamp));
     const temperatures = jsonAsText.map(item => item.temperature);
 
-    const temperatureChart = document.getElementById("tempcahrt");
+    const temperatureChart = document.getElementById("tempchart");
     new Chart(temperatureChart, {
         type: 'line',
         data: {
