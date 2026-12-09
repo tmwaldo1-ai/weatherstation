@@ -1,6 +1,8 @@
- //Might make this look prettier and  not output as just raw JSON. Also want to make each month a navigatable page
+const latestLogFile = `logs/weather-${new Date().getUTCFullYear()}-${new Date().getUTCMonth() + 1}.jsonl`
+
+//Might make this look prettier and  not output as just raw JSON. Also want to make each month a navigatable page
  async function loadJSONL() {
-      const response = await fetch(`logs/weather-${new Date().getUTCFullYear()}-${new Date().getUTCMonth()+1}.jsonl`);
+      const response = await fetch(latestLogFile);
       console.log(response);
       const text = await response.text();
       const outputElement = document.getElementById('jsonlist');

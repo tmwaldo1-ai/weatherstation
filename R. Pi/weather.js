@@ -1,3 +1,5 @@
+const latestLogFile = `logs/weather-${new Date().getUTCFullYear()}-${new Date().getUTCMonth() + 1}.jsonl`
+
 // async function updateWeatherReadouts() {
 //     try {
 //         const response = await fetch("/api/current");
@@ -27,7 +29,7 @@
 // }
 
 async function drawcharts() {
-    const response = await fetch(`logs/weather-${new Date().getUTCFullYear()}-${new Date().getUTCMonth() + 1}.jsonl`);
+    const response = await fetch(latestLogFile);
     const json = await response.text();
     if (!response.ok) {
         throw new Error(`JSONL file not found: ${response.status}`);
