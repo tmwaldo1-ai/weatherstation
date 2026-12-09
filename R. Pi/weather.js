@@ -28,14 +28,31 @@
 
 async function drawcharts() {
     const response = await fetch(`logs/weather-${new Date().getUTCFullYear()}-${new Date().getUTCMonth() + 1}.jsonl`);
-    const jsonResponse = await response.json();
-    if (!jsonResponse.ok) {
+    const json = await response.text();
+    if (!response.ok) {
         throw new Error(`JSONL file not found: ${response.status}`);
     }
 
-    const time = jsonResponse.map(item => new Date(item.timestamp));
-    console.log(time)
-    const temperature = jsonResponse.map(item => item.temperature);
+    const jsonAsText = json
+        .trim()
+        .split(/\r?\n/)
+        .filter(line => line.length > 0)
+        .map(line => JSON.parse(line));
+
+    const times = jsonAsText.map(item => new Date(item.timestamp));
+    const temperatures = jsonAsText.map(item => item.temperature);
+
+    const temperatureChart = document.getElementById("tempcahrt");
+    new Chart(temperatureChart, {
+        type: 'line',
+        data: {
+            labels: times,
+            datasets: [{
+                label: 'Temperature',
+                data: temperatures,
+                backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            }]
+        }});
 }
 
 // updateWeatherReadouts();
