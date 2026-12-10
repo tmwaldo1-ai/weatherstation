@@ -44,6 +44,7 @@ async function drawcharts() {
     const times = jsonAsText.map(item => new Date(item.timestamp));
     const temperatures = jsonAsText.map(item => item.temperature);
     const windspeeds = jsonAsText.map(item => item.windSpeed);
+    const humidities = jsonAsText.map(item => item.humidity);
 
     const temperatureChart = document.getElementById("tempchart");
     new Chart(temperatureChart, {
@@ -55,7 +56,8 @@ async function drawcharts() {
                 data: temperatures,
                 backgroundColor: 'rgba(255, 99, 132, 0.2)',
             }]
-        }});
+        }
+    });
 
     const windspeedChart = document.getElementById("windchart")
     new Chart(windspeedChart, {
@@ -67,12 +69,21 @@ async function drawcharts() {
                 data: windspeeds,
                 backgroundColor: 'rgba(255, 99, 132, 0.2)',
             }]
-        }});
+        }
+    });
 
     const humidityChart = document.getElementById("humidchart")
-    new Chart(humidityChart
-
-    )
+    new Chart(humidityChart, {
+        type: 'line',
+        data: {
+            labels: times,
+            datasets: [{
+                label: '% Relative Humidity',
+                data: humidities,
+                backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            }]
+        }
+    });
 }
 
 updateWeatherReadouts();
