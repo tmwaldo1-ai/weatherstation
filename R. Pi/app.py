@@ -11,7 +11,7 @@ SERIAL_PORT = "/dev/cu.usbmodem1101"
 BAUD_RATE = 9600
 LOG_FOLDER = SITE_FOLDER / "logs"
 LOG_FOLDER.mkdir(exist_ok=True)
-LOG_INTERVAL_SECONDS = 5 * 60
+LOG_INTERVAL_SECONDS = 15 * 60
 
 app = Flask(__name__, static_folder=str(SITE_FOLDER), static_url_path="")
 
