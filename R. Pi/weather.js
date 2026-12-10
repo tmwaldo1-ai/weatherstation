@@ -1,5 +1,9 @@
 const latestLogFile = `logs/weather-${new Date().getUTCFullYear()}-${new Date().getUTCMonth() + 1}.jsonl`
 
+const tempchart = document.getElementById("tempchart");
+const humidchart = document.getElementById("humidchart");
+const windchart = document.getElementById("windchart");
+
 async function updateWeatherReadouts() {
     try {
         const response = await fetch("/api/current");
@@ -28,6 +32,23 @@ async function updateWeatherReadouts() {
     }
 }
 
+function chartFormat({ canvasId, times, values, label, unit, color }) {
+    const canvas = document.getElementById(canvasId);
+    new Chart(canvas, {
+        type: 'line',
+        data: {
+            labels: times,
+            datasets: [{
+                label: `${label} (${unit})`,
+                data: values,
+                borderColor: color,
+                backgroundColor: color
+            }]
+        }
+    });
+
+}
+
 async function drawcharts() {
     const response = await fetch(latestLogFile);
     const json = await response.text();
@@ -46,45 +67,27 @@ async function drawcharts() {
     const windspeeds = jsonAsText.map(item => item.windSpeed);
     const humidities = jsonAsText.map(item => item.humidity);
 
-    //clean this up later; make one chart format with customizable color, and custom units
-    const temperatureChart = document.getElementById("tempchart");
-    new Chart(temperatureChart, {
-        type: 'line',
-        data: {
-            labels: times,
-            datasets: [{
-                label: 'Temperature',
-                data: temperatures,
-                backgroundColor: 'rgba(255, 99, 132, 0.2)',
-            }]
-        }
-    });
-
-    const windspeedChart = document.getElementById("windchart")
-    new Chart(windspeedChart, {
-        type: 'line',
-        data: {
-            labels: times,
-            datasets: [{
-                label: 'Wind Speed (mph)',
-                data: windspeeds,
-                backgroundColor: 'rgba(255, 99, 132, 0.2)',
-            }]
-        }
-    });
-
-    const humidityChart = document.getElementById("humidchart")
-    new Chart(humidityChart, {
-        type: 'line',
-        data: {
-            labels: times,
-            datasets: [{
-                label: '% Relative Humidity',
-                data: humidities,
-                backgroundColor: 'rgba(255, 99, 132, 0.2)',
-            }]
-        }
-    });
+    chartFormat({
+        canvasId: "tempchart",
+        times,
+        values: temperatures, 
+        label: 'Temperature', 
+        unit: ' °C', 
+        color: 'red'});
+    chartFormat({
+        canvasId: "windchart",
+        times,
+        values: windspeeds, 
+        label: 'Wind Speed', 
+        unit: ' mph', 
+        color: 'black'});
+    chartFormat({
+        canvasId: "humidchart",
+        times,
+        values: humidities, 
+        label: 'Humidity', 
+        unit: '%', 
+        color: 'lightblue'});
 }
 
 updateWeatherReadouts();
