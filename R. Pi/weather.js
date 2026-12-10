@@ -44,6 +44,16 @@ function chartFormat({ canvasId, times, values, label, unit, color }) {
                 borderColor: color,
                 backgroundColor: color
             }]
+        },
+        options: {
+            scales: {
+                x: {
+                    ticks: {
+                        autoSkip: true,
+                        maxTicksLimit: 10 // Maximum number of labels to display
+                    }
+                }
+            }
         }
     });
 
@@ -62,32 +72,40 @@ async function drawcharts() {
         .filter(line => line.length > 0)
         .map(line => JSON.parse(line));
 
-    const times = jsonAsText.map(item => new Date(item.timestamp));
-    const temperatures = jsonAsText.map(item => item.temperature);
-    const windspeeds = jsonAsText.map(item => item.windSpeed);
-    const humidities = jsonAsText.map(item => item.humidity);
+    const recentWeather = jsonAsText.slice(-96);
+    const times = recentWeather.map(item => {
+        const date = new Date(item.timestamp);
+        const options = { timeZone: 'America/Denver', hour12: true };
+        return date.toLocaleString('en-US', options);
+    });
+    const temperatures = recentWeather.map(item => item.temperature);
+    const windspeeds = recentWeather.map(item => item.windSpeed);
+    const humidities = recentWeather.map(item => item.humidity);
 
     chartFormat({
         canvasId: "tempchart",
         times,
-        values: temperatures, 
-        label: 'Temperature', 
-        unit: ' °C', 
-        color: 'red'});
+        values: temperatures,
+        label: 'Temperature',
+        unit: ' °C',
+        color: 'red'
+    });
     chartFormat({
         canvasId: "windchart",
         times,
-        values: windspeeds, 
-        label: 'Wind Speed', 
-        unit: ' mph', 
-        color: 'black'});
+        values: windspeeds,
+        label: 'Wind Speed',
+        unit: ' mph',
+        color: 'black'
+    });
     chartFormat({
         canvasId: "humidchart",
         times,
-        values: humidities, 
-        label: 'Humidity', 
-        unit: '%', 
-        color: 'lightblue'});
+        values: humidities,
+        label: 'Humidity',
+        unit: '%',
+        color: 'lightblue'
+    });
 }
 
 updateWeatherReadouts();
