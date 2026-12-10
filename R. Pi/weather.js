@@ -46,6 +46,7 @@ async function drawcharts() {
     const windspeeds = jsonAsText.map(item => item.windSpeed);
     const humidities = jsonAsText.map(item => item.humidity);
 
+    //clean this up later; make one chart format with customizable color, and custom units
     const temperatureChart = document.getElementById("tempchart");
     new Chart(temperatureChart, {
         type: 'line',
