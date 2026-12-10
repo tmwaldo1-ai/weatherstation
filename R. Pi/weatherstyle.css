@@ -73,3 +73,18 @@ footer {
 footer a {
     color: white;
 }
+
+@media (max-width: 768px) {
+    .chart {
+        max-height: 300px;
+    }
+    .locinfo {
+        text-wrap: balance;
+        padding: auto;
+        width: 100%;
+        text-align: center;
+    }
+    .livestats {
+        grid-template-rows: 120px 1fr 1fr;
+    }
+}
